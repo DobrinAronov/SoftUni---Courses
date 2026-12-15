@@ -4,6 +4,8 @@ from project.battleships.base_battleship import BaseBattleship
 
 
 class BaseZone(ABC):
+    ZONE_TYPE: str
+
     def __init__(self, code: str, volume: int):
         self.code = code
         self.volume = volume
@@ -19,14 +21,9 @@ class BaseZone(ABC):
             raise ValueError("Zone code must contain digits only!")
         self.__code = value
 
-    def get_ships(self):
+    def get_ships(self) -> list:
         return sorted(self.ships, key=lambda s: (-s.hit_strength, s.name))
 
     @abstractmethod
     def zone_info(self):
         pass
-
-    def find_battleships_and_pirate_ships(self):
-        battle_ships = [s for s in self.ships if s.__class__.__name__ == "RoyalBattleship"]
-        pirate_ships = [s for s in self.ships if s.__class__.__name__ == "PirateBattleship"]
-        return battle_ships, pirate_ships

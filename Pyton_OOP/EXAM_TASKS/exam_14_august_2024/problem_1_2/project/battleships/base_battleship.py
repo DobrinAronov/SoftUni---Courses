@@ -1,9 +1,9 @@
-from __future__ import annotations
-
 from abc import ABC, abstractmethod
 
 
 class BaseBattleship(ABC):
+    SHIP_TYPE: str
+
     def __init__(self, name: str, health: int, hit_strength: int, ammunition: int):
         self.name = name
         self.health = health
@@ -21,18 +21,18 @@ class BaseBattleship(ABC):
         if not value.isalpha():
             raise ValueError("Ship name must contain only letters!")
         self.__name = value
-
+        
     @property
     def health(self):
         return self.__health
-
+    
     @health.setter
     def health(self, value):
         if value < 0:
             value = 0
         self.__health = value
-
-    def take_damage(self, enemy_battleship: BaseBattleship):
+        
+    def take_damage(self, enemy_battleship) -> None:
         self.health -= enemy_battleship.hit_strength
 
     @abstractmethod
